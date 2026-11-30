@@ -1,292 +1,235 @@
 # Project Stellar: Solar System
 
-## 1. Project Description
+Project Stellar is an interactive 3D model of the Solar System written in C++. Every pixel on screen is drawn by graphics algorithms we implemented ourselves, from line drawing and polygon filling up to curves, perspective projection and shading. No graphics library or game engine is used.
 
-Project Stellar is a C++ computer graphics project focused on implementing fundamental raster graphics algorithms and applying them to a Solar System visualization.
+You can fly the camera around the Sun, speed time up to watch the planets orbit, and click any planet to read about it.
 
-The project implements graphics techniques for drawing lines, representing and manipulating polygons, clipping and filling shapes, drawing circles and ellipses, and generating curves. These algorithms form the foundation for rendering objects and orbital paths in the Solar System scene.
+![The Stellar application showing the Sun, the eight planets, the Moon and a comet](screenshots/app_overview.png)
 
-The current version uses pure C++ and a custom raster canvas to generate graphics output as BMP images. The project is being developed incrementally, starting with the core graphics algorithms before expanding the Solar System visualization.
+## Contents
 
-## 2. Group Members and Responsibilities
+1. [What the application does](#1-what-the-application-does)
+2. [Quick start](#2-quick-start)
+3. [Controls](#3-controls)
+4. [How it is drawn](#4-how-it-is-drawn)
+5. [Algorithm outputs](#5-algorithm-outputs)
+6. [Testing](#6-testing)
+7. [Project structure](#7-project-structure)
+8. [Technologies and tools](#8-technologies-and-tools)
+9. [Group members and responsibilities](#9-group-members-and-responsibilities)
+10. [Known limitations](#10-known-limitations)
 
-| Group Member | Registration Number | Responsibility |
-|---|---|---|
-| Rabadiya Vinit Manishkumar | 149227 | Core rendering and orbit mathematics |
-| Wafula Mornylyne Mutilah | 164534 | Core rendering and orbit mathematics support |
-| Odhiambo Eugene Onyango | 166333 | Camera and navigation controls |
-| Patel Radha Saileshkumar | 149226 | Scene design, colours, object sizes, and lighting |
-| Tavasi Wyclef Wasike | 166082 | Testing and integration |
-| Wanjiku Esther Jesicah | 166232 | Documentation, repository management, and presentation |
+## 1. What the application does
 
-## 3. Technologies and Tools
+### Explore the Solar System in 3D
 
-The project currently uses the following technologies and development tools:
+The Sun, all eight planets, Earth's Moon and a comet move along their orbits in real time. Drag with the mouse to look around, scroll to zoom in, and use W, A, S and D to move. The small map in the top-right corner always shows where everything is from above.
 
-- **C++17:** Main programming language used to implement the graphics algorithms.
-- **GCC/G++:** Compiler used to compile the C++ source files.
-- **CMake:** Build system used to configure and build the project.
-- **Visual Studio Code:** Development environment used to write and manage source code.
-- **Git:** Version control for tracking changes.
-- **GitHub:** Repository hosting and collaboration through branches and pull requests.
-- **PowerShell:** Terminal used for project commands and compilation.
-- **Custom RasterCanvas:** A raster drawing component used to generate graphics and save the output as BMP images.
+| Looking down from above | Close to Earth and the Moon |
+|---|---|
+| ![Top-down view of the orbits](screenshots/app_top_down.png) | ![Close-up of the shaded, textured planets with Earth and the Moon](screenshots/app_earth_moon_closeup.png) |
 
-## 4. Graphics Techniques and Algorithms Implemented
+### Click a planet to learn about it
 
-The following graphics algorithms have been implemented in the current project.
+Clicking a planet (or pressing a number key) selects it. The camera glides over to centre on it, a marker spins around it, and a panel opens with its size, distance from the Sun, length of year and day, number of moons and one interesting fact.
 
-### 4.1 Line Drawing Algorithms
+| Saturn selected | Jupiter selected |
+|---|---|
+| ![Saturn's facts panel](screenshots/app_saturn_selected.png) | ![Jupiter's facts panel](screenshots/app_jupiter_selected.png) |
 
-- **Digital Differential Analyzer (DDA):** Draws a line by calculating intermediate points between two endpoints.
-- **Bresenham's Line Drawing Algorithm:** Uses integer-based calculations to determine the pixels used to draw a line.
+### Watch time pass
 
-### 4.2 Polygon Representation and Operations
+- **Orbits:** each planet takes its real relative time to go around the Sun, so Mercury laps the Sun four times for every Earth year.
+- **Spin:** planets turn on their axes. Venus and Uranus spin backwards, as they do in reality.
+- **Speed:** time can run from a quarter of a day to a whole year every second, or be paused.
+- **The Moon** orbits Earth while Earth orbits the Sun.
+- **A comet** loops around the Sun on a smooth curved path, trailing a fading tail.
 
-- **Polygon Representation and Operations:** Represents polygons using vertices and supports basic polygon operations.
+### Take the guided tour
 
-### 4.3 Polygon Clipping
+Press **F** and the camera flies itself through a series of viewpoints: low past the planets, then high above the Sun, and back. Any mouse or keyboard input hands control back to you.
 
-- **Sutherland–Hodgman Polygon Clipping:** Clips a polygon against a clipping boundary to determine the visible portion.
+![A frame from the guided camera tour](screenshots/app_guided_tour.png)
 
-### 4.4 Polygon Filling
+### Lighting and surfaces
 
-- **Scan-Line Polygon Filling:** Fills the interior of a polygon by processing horizontal scan lines.
+Each planet is shaded as a sphere lit by the Sun, so the side facing away from the Sun is darker. Surfaces are generated, not loaded from image files: Jupiter and Saturn have cloud bands and Jupiter has its Great Red Spot, Earth has oceans, continents and ice caps, Mars has dark patches and polar caps, and Mercury and the Moon are cratered.
 
-### 4.5 Circle and Ellipse Drawing
+## 2. Quick start
 
-- **Midpoint Circle Drawing Algorithm:** Uses midpoint calculations and symmetry to draw circles.
-- **Midpoint Ellipse Drawing Algorithm:** Uses midpoint calculations to draw ellipses.
+You need a C++17 compiler, CMake 3.20 or newer, and Git. [docs/RUNNING.md](docs/RUNNING.md) explains how to install them step by step on Windows, macOS and Linux.
 
-### 4.6 Curves and Splines
+**1. Download the project**
 
-- **Cubic Bézier Curve:** Generates a smooth curve using four control points.
-- **Catmull–Rom Spline:** Generates a smooth curve that passes through its specified control points.
-
-## 5. Solar System Visualization
-
-The project includes an initial Solar System graphics scene that applies raster drawing techniques to represent celestial objects and their visual elements.
-
-The current visualization work includes:
-
-- Drawing the Sun and planets.
-- Representing orbital paths.
-- Applying colours and different object sizes.
-- Drawing additional visual elements, such as Saturn's rings and Sun rays.
-- Generating graphics output using the project's raster canvas.
-
-The Solar System visualization is still under development and will be expanded as the project progresses.
-
-## 6. Graphics Output
-
-Generated graphics are organized in the `output/` directory. The images below should be added after the corresponding algorithms or graphics tests have generated the BMP files.
-
-### 6.1 Solar System Visualization
-
-![Solar System Output](output/solar_system_output.bmp)
-
-### 6.2 DDA Line Drawing
-
-![DDA Line Drawing Output](output/dda_output.bmp)
-
-### 6.3 Polygon Operations
-
-![Polygon Operations Output](output/polygon_operations_output.bmp)
-
-### 6.4 Raster Canvas Test
-
-![Raster Canvas Test Output](output/raster_canvas_test.bmp)
-
-### 6.5 Bezier Curve
-
-![Bezier Curve Output](output/bezier_output.bmp)
-
-### 6.6 Bresenham Line Drawing
-
-![Bresenham Line Drawing Output](output/bresenham_output.bmp)
-
-### 6.7 Catmull-Rom Spline
-
-![Catmull-Rom Spline Output](output/catmull_rom_output.bmp)
-
-### 6.8 Circle Graphics Test
-
-![Circle Graphics Test Output](output/circle_graphics_test.bmp)
-
-### 6.9 Ellipse Graphics Test
-
-![Ellipse Graphics Test Output](output/ellipse_graphics_test.bmp)
-
-### 6.10 Polygon Clipping
-
-![Polygon Clipping Output](output/polygon_clipping_output.bmp)
-
-### 6.11 Polygon Filling
-
-![Polygon Filling Output](output/polygon_filling_output.bmp)
-
-
-**Note:** These image links will display correctly only when the corresponding image files exist in the `output/` directory and are committed to the GitHub repository. If an image has not been generated yet, add it when it becomes available.
-
-## 7. Project Structure
-
-The main project files are organized as follows:
-
-```text
-3D-Solar-Navigator/
-├── .github/
-│   └── workflows/
-├── include/
-│   ├── raster/
-│   │   └── raster_canvas.h
-│   ├── algorithms/
-│   │   ├── geometry.h
-│   │   ├── lines/
-│   │   ├── polygons/
-│   │   ├── shapes/
-│   │   └── curves/
-│   └── scene/
-│       └── solar_system_scene.h
-├── src/
-│   ├── main.cpp
-│   └── algorithms/
-│       ├── lines/
-│       │   ├── digital_differential_analyzer.cpp
-│       │   └── bresenham_line_drawing.cpp
-│       ├── polygons/
-│       │   ├── polygon_representation_and_operations.cpp
-│       │   ├── polygon_clipping.cpp
-│       │   └── polygon_filling.cpp
-│       ├── shapes/
-│       │   ├── midpoint_circle_drawing.cpp
-│       │   └── midpoint_ellipse_drawing.cpp
-│       └── curves/
-│           ├── bezier_curve.cpp
-│           └── catmull_rom_spline.cpp
-├── tests/
-│   ├── support/
-│   ├── unit/
-│   ├── integration/
-│   └── visual/
-├── output/
-├── docs/
-│   └── TESTING.md
-├── screenshots/
-├── CMakeLists.txt
-├── .gitignore
-└── README.md
-```
-
-The structure shows the intended organization of the project. Some folders, such as `screenshots/`, may remain empty. Generated BMP images are stored in `output/`.
-
-Each algorithm is implemented once, in a header under `include/algorithms/`. The demo programs in `src/algorithms/`, the tests and the Solar System scene all include those headers, so the tests check the same code the application uses.
-
-## 8. How to Compile and Run the Current Version
-
-### Prerequisites
-
-Install the following tools:
-
-- A C++17-compatible compiler, such as GCC/G++.
-- CMake 3.20 or later.
-- Git.
-
-### Clone the Repository
-
-```powershell
+```bash
 git clone https://github.com/WTavasi/3D-Solar-Navigator.git
 cd 3D-Solar-Navigator
 ```
 
-### Configure the Project
+**2. Build it**
+
+On Windows (PowerShell, with MSYS2 MinGW installed):
 
 ```powershell
-cmake -S . -B build
-```
-
-### Build the Project
-
-```powershell
+cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build
 ```
 
-### Run an Algorithm
+On macOS or Linux:
 
-After a successful build, run an individual executable from PowerShell. For example:
-
-```powershell
-.\build\digital_differential_analyzer.exe
+```bash
+cmake -S . -B build
+cmake --build build
 ```
 
-Other available algorithm executables include:
+**3. Run it**
 
-```powershell
-.\build\bresenham_line_drawing.exe
-.\build\polygon_representation_and_operations.exe
-.\build\polygon_clipping.exe
-.\build\polygon_filling.exe
-.\build\midpoint_circle_drawing.exe
-.\build\midpoint_ellipse_drawing.exe
-.\build\bezier_curve.exe
-.\build\catmull_rom_spline.exe
-```
-
-The main application executable can be launched with:
+On Windows, this opens the interactive window:
 
 ```powershell
 .\build\stellar.exe
 ```
 
-These commands assume the corresponding targets build successfully. The current `CMakeLists.txt` defines the algorithm executables and the `stellar` executable.
+On macOS or Linux the window is not available, so the application saves a picture instead:
 
-On macOS and Linux, run the same programs with `./build/<name>` instead of `.\build\<name>.exe`.
+```bash
+./build/stellar --snapshot --day 120 --select Saturn --out saturn.bmp
+```
 
-### Run the Tests and Generate the Graphics Output
+| Snapshot option | What it does |
+|---|---|
+| `--day N` | Shows the Solar System N days after the start |
+| `--select NAME` | Centres on Sun, Mercury to Neptune, or Moon and opens its facts panel |
+| `--out FILE.bmp` | Where to save the picture |
+| `--size WIDTHxHEIGHT` | The picture's size, for example `1920x1080` |
 
-After building, run all of the tests:
+Snapshot mode also works on Windows: `.\build\stellar.exe --snapshot`.
 
-```powershell
+## 3. Controls
+
+| Control | Action |
+|---|---|
+| Drag with the left mouse button | Rotate the view |
+| Mouse wheel | Zoom in and out |
+| W, A, S, D | Move the view |
+| Click a body | Select it and show its facts |
+| 0 | Select the Sun |
+| 1 to 8 | Select Mercury to Neptune |
+| 9 | Select the Moon |
+| Esc | Clear the selection and return to the Sun |
+| + and - | Speed time up or slow it down |
+| Space | Pause or resume |
+| F | Start or stop the guided tour |
+| R | Reset the view |
+
+## 4. How it is drawn
+
+The application draws each frame onto our own `RasterCanvas`, a grid of pixels. On Windows that grid is copied to the window about 60 times a second. Each frame is built in layers: the starfield, the orbits, the asteroid belt, then the planets from the farthest to the nearest (the painter's algorithm), so near planets correctly cover far ones. The facts panel, map and text are drawn last.
+
+This table shows where each technique from the course appears in the application.
+
+| Technique | Where it is used |
+|---|---|
+| Bresenham line drawing | Orbits, Saturn's rings and panel borders |
+| DDA line drawing | The comet's fading tail |
+| Midpoint circle | The Sun's glow, the selection ring, planet dots on the map |
+| Midpoint ellipse | The orbits on the top-view map |
+| Scan-line polygon filling | Every planet, the facts panel and the map background |
+| Sutherland-Hodgman clipping | Keeps the facts panel on screen near the edges |
+| Polygon transformations (translate, rotate, scale) | The spinning, pulsing marker around the selected planet |
+| Cubic Bézier curve | The comet's orbit |
+| Catmull-Rom spline | The camera's path during the guided tour |
+| Orbit mathematics | Planet and Moon positions and axial spin over time |
+| 3D camera and perspective projection | Turning 3D positions into screen pixels as you rotate, zoom and pan |
+| Lambert shading | The light and dark sides of each planet |
+| Procedural texture mapping | Bands, continents, ice caps and craters, turning with each planet's spin |
+| Bitmap font | All on-screen text, drawn pixel by pixel |
+
+## 5. Algorithm outputs
+
+Each algorithm also has its own demonstration. These images are produced by the visual tests and saved in `output/`.
+
+| | | |
+|---|---|---|
+| **DDA line drawing**<br>![DDA](screenshots/algorithms/dda.png) | **Bresenham line drawing**<br>![Bresenham](screenshots/algorithms/bresenham.png) | **Polygon transformations**<br>![Polygon operations](screenshots/algorithms/polygon_operations.png) |
+| **Sutherland-Hodgman clipping**<br>![Polygon clipping](screenshots/algorithms/polygon_clipping.png) | **Scan-line filling**<br>![Polygon filling](screenshots/algorithms/polygon_filling.png) | **Midpoint circle**<br>![Midpoint circle](screenshots/algorithms/midpoint_circle.png) |
+| **Midpoint ellipse**<br>![Midpoint ellipse](screenshots/algorithms/midpoint_ellipse.png) | **Cubic Bézier curve**<br>![Bezier curve](screenshots/algorithms/bezier_curve.png) | **Catmull-Rom spline**<br>![Catmull-Rom spline](screenshots/algorithms/catmull_rom_spline.png) |
+| **2D Solar System scene**<br>![2D scene](screenshots/algorithms/solar_system_2d.png) | **Camera projection from three angles**<br>![Camera projection](screenshots/algorithms/camera_projection.png) | **120 days of orbital motion**<br>![Orbit motion](screenshots/algorithms/orbit_motion.png) |
+
+To run a single demonstration, build the project and run its program, for example `./build/bresenham_line_drawing` (add `.exe` on Windows). The others are `digital_differential_analyzer`, `polygon_representation_and_operations`, `polygon_clipping`, `polygon_filling`, `midpoint_circle_drawing`, `midpoint_ellipse_drawing`, `bezier_curve` and `catmull_rom_spline`. On Windows, `camera_interactive_demo` is a separate demonstration of the camera controls.
+
+## 6. Testing
+
+The project has 163 automated test cases plus 14 image tests, run as 32 test programs at three levels:
+
+- **Unit tests** check each algorithm against worked examples from the course textbook and against rules that must always hold, for example that every pixel of a line is within half a pixel of the true line.
+- **Integration tests** check that the pieces work together: the scene over a full Neptune year, the camera, and the whole application driven by simulated clicks and key presses.
+- **Visual tests** save the images shown in section 5 as evidence.
+
+Run them all after building:
+
+```bash
 ctest --test-dir build --output-on-failure
 ```
 
-This runs the unit tests for every algorithm, the Solar System integration tests, and the visual tests. The visual tests also regenerate every image in `output/`, including `solar_system_output.bmp`.
+A successful run ends with `100% tests passed, 0 tests failed out of 32`. The tests also run automatically on GitHub for every pull request. See [docs/TESTING.md](docs/TESTING.md) for the full test report, including the defects the tests found and how they were fixed.
 
-See [docs/TESTING.md](docs/TESTING.md) for how the tests work, how to run a single test, and the full test report.
+## 7. Project structure
 
-## 9. Current Progress
+```text
+3D-Solar-Navigator/
+├── include/
+│   ├── raster/raster_canvas.h       The pixel canvas and BMP saving
+│   ├── algorithms/                  One header per algorithm
+│   │   ├── lines/                   DDA, Bresenham
+│   │   ├── polygons/                Transformations, clipping, filling
+│   │   ├── shapes/                  Midpoint circle and ellipse
+│   │   ├── curves/                  Bézier, Catmull-Rom
+│   │   └── orbit/                   Orbit mathematics
+│   ├── scene/                       2D Solar System scene and the 3D camera
+│   └── app/                         The Stellar application, facts and font
+├── src/
+│   ├── main.cpp                     Starts the application
+│   ├── app/                         The application's simulation and drawing
+│   ├── camera/                      Camera, and the camera demo
+│   └── algorithms/                  One demonstration program per algorithm
+├── tests/                           Unit, integration and visual tests
+├── output/                          Images saved by the visual tests
+├── screenshots/                     Images used in this README
+├── docs/
+│   ├── RUNNING.md                   Full setup and run guide
+│   └── TESTING.md                   Testing guide and test report
+├── .github/workflows/               Builds and tests every pull request
+└── CMakeLists.txt                   Build configuration
+```
 
-The project has completed the initial implementation of the core raster graphics algorithms.
+Each algorithm is written once, in a header under `include/algorithms/`. The demonstration programs, the tests and the application all use that same header, so the tests check exactly the code the application runs.
 
-Current progress includes:
+## 8. Technologies and tools
 
-- Implemented DDA and Bresenham line drawing.
-- Implemented polygon representation and operations.
-- Implemented Sutherland–Hodgman polygon clipping.
-- Implemented scan-line polygon filling.
-- Implemented midpoint circle and ellipse drawing.
-- Implemented cubic Bézier curves and Catmull–Rom splines.
-- Developed a custom raster canvas for graphics output.
-- Established a CMake build configuration.
-- Organized the source code into algorithm categories.
-- Set up Git and GitHub for collaboration.
-- Started the Solar System visualization.
-- Added automated unit, integration and visual tests (96 test cases) that run on every pull request.
+- **C++17:** the whole project, with only the standard library.
+- **Win32 API:** opens the window on Windows and receives mouse and keyboard input. It is only used to show the finished pixels; all drawing is our own.
+- **CMake and CTest:** build the project and run the tests on any system.
+- **GCC, Clang and MinGW:** the compilers the project is built and tested with.
+- **Git and GitHub:** version control, pull requests, and GitHub Actions for automatic testing.
+- **Visual Studio Code:** code editing.
 
-The next stages focus on improving the visualization, integrating the graphics components, testing the outputs, and extending the scene.
+## 9. Group members and responsibilities
 
-## 10. Known Limitations and Issues
+| Group member | Registration number | Responsibility |
+|---|---|---|
+| Rabadiya Vinit Manishkumar | 149227 | Core rendering and orbit mathematics |
+| Wafula Mornylyne Mutilah | 164534 | Core rendering and orbit mathematics support |
+| Odhiambo Eugene Onyango | 166333 | Camera and navigation controls |
+| Patel Radha Saileshkumar | 149226 | Scene design, colours, object sizes, and lighting |
+| Tavasi Wyclef Wasike | 166082 | Testing and integration: automated test suite and CI, and integrating the algorithms, orbit mathematics and camera into the interactive application |
+| Wanjiku Esther Jesicah | 166232 | Documentation, repository management, and presentation |
 
-- The project currently uses a custom raster canvas rather than a dedicated real-time 3D graphics engine.
-- Graphics output is currently generated as BMP images.
-- The Solar System visualization is an initial implementation and is not yet a complete interactive 3D simulation.
-- Some planned features, including camera and navigation controls, may require further implementation and integration.
-- The automated tests cover the 2D raster algorithms and scene. The planned 3D transformations, camera and animation will need tests of their own as they are added.
-- Individual algorithms are built as separate executables, while the main application continues to develop.
-- Generated output images must be committed to Git if they are to appear in the GitHub README.
-- Some visual features may need refinement to improve the appearance and accuracy of the Solar System scene.
+## 10. Known limitations
 
-## 11. Conclusion
-
-Project Stellar applies fundamental computer graphics algorithms using C++ and a custom raster canvas. The completed algorithms provide a foundation for drawing and manipulating graphical objects, while the initial Solar System visualization demonstrates how these techniques can be applied to a larger graphics project.
-
-Development will continue through algorithm integration, testing, visualization improvements, and the implementation of additional Solar System features.
+- **The interactive window is Windows only.** On macOS and Linux the application saves still images instead.
+- **Not to scale.** Planet sizes and distances are scaled so everything fits on screen together. Orbit times, spin directions and the order and relative size of the planets are realistic.
+- **Simplified orbits.** Orbits are centred on the Sun, whereas real orbits have the Sun slightly off-centre.
+- **Software drawing.** Every pixel is computed on the CPU, so a very large or maximised window can lower the frame rate on slower computers.
+- **Similar colours.** Venus and Jupiter are close shades of orange, and Earth and Neptune close shades of blue.
+- **The camera demo keeps its own planet list,** separate from the main application.
