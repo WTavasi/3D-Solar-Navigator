@@ -222,7 +222,7 @@ Each algorithm is written once, in a header under `include/algorithms/`. The dem
 | Wafula Mornylyne Mutilah | 164534 | Core rendering and orbit mathematics support |
 | Odhiambo Eugene Onyango | 166333 | Camera and navigation controls |
 | Patel Radha Saileshkumar | 149226 | Scene design, colours, object sizes, and lighting |
-| Tavasi Wyclef Wasike | 166082 | **Testing and integration**<br>• Built the test framework and the automated test suite (163 test cases at unit, integration and visual level) and made GitHub run it on every pull request<br>• Moved each algorithm into one shared header so the demos, tests and application all use the same code<br>• Found and fixed defects in the ellipse, polygon filling and raster canvas code<br>• Integrated the algorithms, orbit mathematics and camera into the interactive Stellar application: the Windows window, snapshot mode, planet selection and facts panel, the Moon, axial spin, the comet, the guided tour, shading and surface textures<br>• Wrote the testing guide and test report ([docs/TESTING.md](docs/TESTING.md)) and the setup and run guide ([docs/RUNNING.md](docs/RUNNING.md)) |
+| Tavasi Wyclef Wasike | 166082 | Testing and integration: automated test suite and CI, and integrating the algorithms, orbit mathematics and camera into the interactive application |
 | Wanjiku Esther Jesicah | 166232 | Documentation, repository management, and presentation |
 
 ## 10. Known limitations
